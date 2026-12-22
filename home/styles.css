@@ -1,0 +1,342 @@
+@font-face {
+    font-family: "minecraft";
+    src: url("./minecraft.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #101512;
+    --text: #ffffff;
+    --accent-bright: #fff37a;
+    --font-pixel: "minecraft", "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(760px 420px at 50% -8%, rgba(92, 145, 62, 0.32) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(10, 16, 11, 0.15) 0%, rgba(5, 8, 6, 0.82) 100%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+    background-position: 0 0, 0 0, 0 0, 16px 16px;
+    color: var(--text);
+    font-family: var(--font-pixel);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    font-synthesis: none;
+}
+
+.page {
+    width: min(100%, 860px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: clamp(40px, 8vh, 88px) 24px 72px;
+}
+
+.map-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 380px));
+    justify-content: center;
+    align-items: start;
+    gap: 28px;
+}
+
+.map-list[hidden] {
+    display: none;
+}
+
+.map-card {
+    --card-face: #6e6e6e;
+    --card-light: #a6a6a6;
+    --card-dark: #3d3d3d;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 0;
+    border: 4px solid #0b0b0b;
+    background: var(--card-face);
+    box-shadow:
+        inset 4px 4px 0 var(--card-light),
+        inset -4px -4px 0 var(--card-dark),
+        0 6px 0 #0b0b0b,
+        0 12px 22px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    font-family: var(--font-pixel);
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #262626;
+    transition: transform 80ms steps(2, end), background-color 120ms ease, box-shadow 80ms steps(2, end), color 120ms ease;
+}
+
+.map-card:hover {
+    --card-face: #6f8f55;
+    --card-light: #b6d48e;
+    --card-dark: #3d5530;
+    color: #fffbe0;
+    transform: translateY(-2px);
+    box-shadow:
+        inset 4px 4px 0 var(--card-light),
+        inset -4px -4px 0 var(--card-dark),
+        0 8px 0 #0b0b0b,
+        0 14px 26px rgba(0, 0, 0, 0.4);
+}
+
+.map-card:active {
+    transform: translateY(4px);
+    box-shadow:
+        inset 4px 4px 0 var(--card-dark),
+        inset -4px -4px 0 var(--card-light),
+        0 2px 0 #0b0b0b,
+        0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.map-card:focus-visible {
+    outline: 4px solid var(--accent-bright);
+    outline-offset: 4px;
+}
+
+.map-card-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 3px solid #0b0b0b;
+    background: #1b211c;
+}
+
+.map-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 180ms steps(4, end);
+}
+
+.map-card:hover .map-card-image {
+    transform: scale(1.04);
+}
+
+.map-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+    padding: 12px 6px 16px 8px;
+}
+
+.map-name {
+    font-size: clamp(22px, 2.2vw, 27px);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.map-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    color: #d7d7d7;
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35));
+    transition: color 120ms ease, transform 120ms steps(2, end);
+}
+
+.map-arrow svg {
+    width: 24px;
+    height: 24px;
+}
+
+.map-card:hover .map-arrow {
+    color: var(--accent-bright);
+    transform: translateX(4px);
+}
+
+/* Loading */
+
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 0;
+    border: 4px solid #0b0b0b;
+    background: #4b4b4b;
+    box-shadow:
+        inset 4px 4px 0 #6c6c6c,
+        inset -4px -4px 0 #2e2e2e,
+        0 6px 0 #0b0b0b,
+        0 12px 22px rgba(0, 0, 0, 0.3);
+}
+
+.skeleton-media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border: 3px solid #0b0b0b;
+    background: linear-gradient(100deg, #4f5a50 20%, #6f7f70 40%, #4f5a50 60%);
+    background-size: 220% 100%;
+    animation: shimmer 1.4s steps(12, end) infinite;
+}
+
+.skeleton-title {
+    display: block;
+    width: 55%;
+    height: 24px;
+    margin: 22px 8px 24px;
+    background: linear-gradient(100deg, #626262 20%, #868686 40%, #626262 60%);
+    background-size: 220% 100%;
+    animation: shimmer 1.4s steps(12, end) infinite;
+}
+
+/* Error */
+
+.maps-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 4px solid #0b0b0b;
+    background: #4a2424;
+    box-shadow:
+        inset 4px 4px 0 #7c3b3b,
+        inset -4px -4px 0 #2b1111,
+        0 6px 0 #0b0b0b,
+        0 12px 22px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-pixel);
+    text-shadow: 2px 2px 0 #260b0b;
+}
+
+.maps-error[hidden] {
+    display: none;
+}
+
+.maps-error p {
+    margin: 0;
+    color: #f6d7d1;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.maps-error button {
+    flex: none;
+    padding: 12px 18px;
+    border: 4px solid #0b0b0b;
+    background: #4f8f3d;
+    box-shadow:
+        inset 3px 3px 0 #8cc66a,
+        inset -3px -3px 0 #2c5a20,
+        0 4px 0 #0b0b0b;
+    color: #ffffff;
+    font: 400 18px/1 var(--font-pixel);
+    text-shadow: 2px 2px 0 #1c3a14;
+    cursor: pointer;
+    transition: transform 80ms steps(2, end), background-color 120ms ease, box-shadow 80ms steps(2, end);
+}
+
+.maps-error button:hover {
+    background: #5fa64a;
+    transform: translateY(-1px);
+    box-shadow:
+        inset 3px 3px 0 #9bd67b,
+        inset -3px -3px 0 #356b27,
+        0 5px 0 #0b0b0b;
+}
+
+.maps-error button:active {
+    transform: translateY(3px);
+    box-shadow:
+        inset 3px 3px 0 #2c5a20,
+        inset -3px -3px 0 #8cc66a,
+        0 1px 0 #0b0b0b;
+}
+
+.maps-error button:focus-visible {
+    outline: 4px solid var(--accent-bright);
+    outline-offset: 4px;
+}
+
+.noscript {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    padding: 16px 20px;
+    border: 4px solid #0b0b0b;
+    background: #4a2424;
+    box-shadow:
+        inset 4px 4px 0 #7c3b3b,
+        inset -4px -4px 0 #2b1111,
+        0 6px 0 #0b0b0b;
+    color: #f6d7d1;
+    font-family: var(--font-pixel);
+    font-size: 18px;
+    text-align: center;
+    text-shadow: 2px 2px 0 #260b0b;
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -220% 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .page {
+        padding: 28px 16px 40px;
+    }
+
+    .map-list {
+        gap: 22px;
+    }
+
+    .map-card,
+    .skeleton-card {
+        padding: 8px 8px 0;
+    }
+
+    .map-card-body {
+        min-height: 58px;
+        gap: 12px;
+        padding: 10px 4px 14px 6px;
+    }
+
+    .map-name {
+        font-size: 22px;
+    }
+
+    .skeleton-title {
+        height: 20px;
+        margin: 18px 6px 20px;
+    }
+
+    .maps-error {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

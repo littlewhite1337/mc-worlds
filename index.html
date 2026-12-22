@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101512">
+    <meta name="description" content="Выберите доступную карту BlueMap.">
+    <title>BlueMap</title>
+    <link rel="icon" type="image/png" href="./home/icon.png">
+    <link rel="stylesheet" href="./home/styles.css?v=6">
+    <script defer src="./home/app.js?v=5"></script>
+</head>
+<body>
+    <main class="page">
+        <div id="map-list" class="map-list" aria-live="polite" aria-busy="true">
+            <div class="skeleton-card" aria-hidden="true">
+                <span class="skeleton-media"></span>
+                <span class="skeleton-title"></span>
+            </div>
+            <div class="skeleton-card" aria-hidden="true">
+                <span class="skeleton-media"></span>
+                <span class="skeleton-title"></span>
+            </div>
+        </div>
+
+        <div id="maps-error" class="maps-error" role="alert" hidden>
+            <p id="maps-error-text">Не удалось загрузить список.</p>
+            <button id="maps-retry" type="button">Повторить</button>
+        </div>
+    </main>
+
+    <noscript>
+        <div class="noscript">Для работы страницы необходим включённый JavaScript.</div>
+    </noscript>
+</body>
+</html>
