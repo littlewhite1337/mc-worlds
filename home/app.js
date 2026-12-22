@@ -27,7 +27,7 @@
     }
 
     function screenshotUrl(map) {
-        return new URL(`${encodeURIComponent(map.id)}.png`, SCREENSHOTS_BASE).href;
+        return new URL(`${encodeURIComponent(map.id)}.webp`, SCREENSHOTS_BASE).href;
     }
 
     function viewerUrl(map) {
