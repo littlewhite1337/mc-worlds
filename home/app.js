@@ -6,6 +6,7 @@
     const PLACEHOLDER_IMAGE = new URL('placeholder.png', SCREENSHOTS_BASE).href;
     const VIEWER_BASE = new URL('./viewer/', window.location.href);
     const SETTINGS_URL = new URL('settings.json', VIEWER_BASE);
+    const FREE_FLIGHT_URL = new URL('free-flight.json', HOME_BASE);
 
     const list = document.getElementById('map-list');
     const errorBox = document.getElementById('maps-error');
@@ -32,8 +33,36 @@
 
     function viewerUrl(map) {
         const url = new URL(VIEWER_BASE.href);
-        url.hash = map.id;
+
+        if (map.freeFlightView && map.freeFlightY !== null && map.startPos) {
+            const [x, z] = map.startPos;
+            url.hash = [
+                map.id,
+                x,
+                map.freeFlightY,
+                z,
+                0,
+                0,
+                '1.57',
+                0,
+                0,
+                'free'
+            ].join(':');
+        } else {
+            url.hash = map.id;
+        }
+
         return url.href;
+    }
+
+    async function loadFreeFlightHeights() {
+        try {
+            const data = await fetchJson(FREE_FLIGHT_URL);
+            return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+        } catch (error) {
+            console.warn('Не удалось загрузить высоты свободного полёта.', error);
+            return {};
+        }
     }
 
     function createMapCard(map) {
@@ -111,7 +140,10 @@
         showLoading();
 
         try {
-            const settings = await fetchJson(SETTINGS_URL);
+            const [settings, freeFlightHeights] = await Promise.all([
+                fetchJson(SETTINGS_URL),
+                loadFreeFlightHeights()
+            ]);
             if (token !== loadToken) return;
 
             const ids = Array.isArray(settings.maps)
@@ -123,15 +155,31 @@
                     const data = await fetchJson(mapSettingsUrl(settings, id));
                     const name = typeof data.name === 'string' && data.name.trim() ? data.name.trim() : id;
                     const sorting = Number(data.sorting);
+                    const startPos = Array.isArray(data.startPos) && data.startPos.length >= 2
+                        ? [Number(data.startPos[0]), Number(data.startPos[1])]
+                        : null;
+                    const validStartPos = startPos && startPos.every(Number.isFinite) ? startPos : null;
+                    const height = freeFlightHeights[id];
                     return {
                         id,
                         order,
                         name,
-                        sorting: Number.isFinite(sorting) ? sorting : order
+                        sorting: Number.isFinite(sorting) ? sorting : order,
+                        startPos: validStartPos,
+                        freeFlightView: data.freeFlightView === true,
+                        freeFlightY: typeof height === 'number' && Number.isFinite(height) ? height : null
                     };
                 } catch (error) {
                     console.warn(`Не удалось загрузить описание карты "${id}".`, error);
-                    return { id, order, name: id, sorting: order };
+                    return {
+                        id,
+                        order,
+                        name: id,
+                        sorting: order,
+                        startPos: null,
+                        freeFlightView: false,
+                        freeFlightY: null
+                    };
                 }
             }));
 
